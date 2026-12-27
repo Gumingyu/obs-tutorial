@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBS 录课到剪映教程</title><style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#1c2333;--mut:#5d677c;--ac:#d9480f;--line:#dfe2ea}
+@media(prefers-color-scheme:dark){:root{--bg:#12151d;--card:#1b202b;--ink:#e8ebf2;--mut:#9aa4b8;--ac:#ff8a4c;--line:#2e3545}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:auto;padding:32px 16px 60px}h1{font-size:clamp(26px,6vw,38px);line-height:1.3;margin:0 0 8px}
+h2{font-size:21px;display:flex;gap:10px;align-items:center;margin:0 0 8px}h3{margin-top:32px}a{color:var(--ac)}
+section,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;overflow-wrap:anywhere}
+label{display:inline-flex;align-items:center;gap:6px;color:var(--ac);cursor:pointer}input{width:18px;height:18px;accent-color:var(--ac)}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;color:var(--mut);font-size:14px}progress{width:100%;accent-color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.tip{border-left:4px solid var(--ac);padding-left:12px;color:var(--mut)}
+button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:0 6px 6px 0}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.pane{display:none}.pane.on{display:block}
+code,kbd{border:1px solid var(--line);border-radius:5px;padding:0 6px;font-size:.9em}pre{overflow:auto;background:var(--bg);padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
+.stage{position:relative;aspect-ratio:16/9;border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--mut)}
+.stage em{position:absolute;right:3%;bottom:5%;width:24%;aspect-ratio:4/3;background:var(--ac);color:#fff;border-radius:8px;display:grid;place-items:center;text-align:center;font-style:normal;font-size:13px}
+summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<h1>录完一键到剪映：OBS 录课教程</h1>
+<p>今天分享怎么把录好的视频一键送到剪映剪辑。假设你已经有电脑、外置摄像头和麦克风。</p>
+<div class="box"><strong>两种方案，按习惯选</strong><br>只在电脑上操作、用手写板手写：装 OBS 一个软件就够了。<br>我觉得手写板不好用，在 iPad 上写更舒服：OBS + 投屏（把 iPad 画面投到电脑，再加载进 OBS）。</div>
+<div class="bar"><span id="n">已完成 0 / 7 步</span><progress id="p" max="7" value="0"></progress></div>
+<section id="s1"><h2><label><input type="checkbox" class="done"><b>1</b></label>下载并安装 OBS</h2><p>打开官网 <a href="https://obsproject.com/download">obsproject.com/download</a>，选 Windows 或 macOS 版本，下载后一路“下一步”安装。OBS 免费开源，认准官网，别下“收费版”“破解版”。</p>
+<p>第一次打开会弹出自动配置向导，选<strong>“仅优化录像”</strong>。</p></section><section id="s2"><h2><label><input type="checkbox" class="done"><b>2</b></label>基础设置（只需做一次）</h2><p>点右下角“设置”：</p>
+<table><tr><th>位置</th><th>怎么填</th></tr>
+<tr><td>视频 → 基础/输出分辨率</td><td>横屏 1920×1080；竖屏短视频 1080×1920</td></tr>
+<tr><td>视频 → 帧率</td><td>30 FPS，讲课足够</td></tr>
+<tr><td>输出 → 录像路径</td><td>建一个纯英文文件夹，如 <code>D:\OBS-record</code></td></tr>
+<tr><td>输出 → 录像格式</td><td>混合 MP4（Mac 上是混合 MOV）</td></tr>
+<tr><td>输出 → 录像质量</td><td>高质量；编码器有“硬件”选项就优先选</td></tr></table>
+<p class="tip">混合格式是新版 OBS 才有的：中途死机文件还能救回来，剪映也能直接读。旧版没有这个选项，就先升级；或选 MKV 录，录完用“文件 → 录像转封装”转成 MP4。</p></section><section id="s3"><h2><label><input type="checkbox" class="done"><b>3</b></label>调好麦克风</h2><p>设置 → 音频 → “麦克风/辅助音频”选你的外置麦克风。然后在混音器里点麦克风旁的菜单 → 滤镜，加上<strong>噪声抑制</strong>和<strong>限幅器</strong>。</p>
+<p>试讲一句：音量条大多落在黄色区域、不顶到红色，就合适。</p></section><section id="s4"><h2><label><input type="checkbox" class="done"><b>4</b></label>把 iPad 投到电脑（用手写板的跳过）</h2><div class="tabs"><button data-t="win" class="on">Windows 电脑</button><button data-t="mac">Mac 电脑</button></div>
+<div class="pane on" data-p="win"><ol><li>电脑安装投屏软件，例如 LetsView（有免费版，额外功能以官网说明为准）。</li><li>iPad 和电脑连<strong>同一个 Wi-Fi</strong>。</li><li>iPad 右上角下拉控制中心 → 屏幕镜像 → 选电脑名称。</li><li>OBS 来源点“+” → <strong>窗口采集</strong> → 选投屏软件的窗口。</li></ol></div>
+<div class="pane" data-p="mac"><ol><li>用数据线连接 iPad 和 Mac，iPad 上点“信任”。</li><li>OBS 来源点“+” → <strong>视频采集设备</strong> → 设备里选你的 iPad。</li><li>不用装别的软件，有线也更稳、延迟更低。</li></ol></div>
+<p class="tip">录课前给 iPad 打开勿扰模式，免得微信消息被录进去。无线投屏老卡顿，可以换 HDMI 采集卡。</p></section><section id="s5"><h2><label><input type="checkbox" class="done"><b>5</b></label>搭好录课画面</h2><p>在“来源”里依次添加：</p><ol><li><strong>iPad 画面</strong>（上一步已加；手写板用户改加“显示器采集”）。</li><li><strong>摄像头</strong>：“+” → 视频采集设备 → 选外置摄像头。</li></ol>
+<div class="stage"><span>iPad 板书（主画面）</span><em>摄像头<br>小窗</em></div>
+<p>列表里排在上面的会盖住下面的，所以摄像头要在最上层。拖红框角可缩放，按住 Alt（Mac 是 Option）拖边可以裁掉黑边。摆好后点小锁锁定。</p></section><section id="s6"><h2><label><input type="checkbox" class="done"><b>6</b></label>设快捷键，试录 10 秒</h2><p>设置 → 快捷键，建议：开始录制 <kbd>F9</kbd>，停止录制 <kbd>F10</kbd>，暂停 / 继续各设为 <kbd>F8</kbd>。笔记本可能要同时按 <kbd>Fn</kbd>。</p>
+<p>正式开讲前先录 10 秒回放，检查：有没有声音、画面全不全、口型和声音对不对得上。</p></section><section id="s7"><h2><label><input type="checkbox" class="done"><b>7</b></label>一键送到剪映</h2><p>装一个小脚本：按下停止键后，自动打开剪映，并在文件夹里选中刚录好的视频。</p>
+<ol><li>下载脚本 <a href="obs_to_jianying.lua" download><code>obs_to_jianying.lua</code></a>（或复制下面代码，另存为这个文件名），放到一个固定文件夹。</li>
+<li>OBS 菜单：工具 → 脚本 → 点“+” → 选这个文件。</li>
+<li>右侧选择剪映的程序或桌面快捷方式（Mac 可留空）。</li>
+<li>录一小段，按 <kbd>F10</kbd> 测试。</li>
+<li>剪映里点“开始创作”，把选中的视频拖进去。</li></ol>
+<p class="tip">脚本帮你做到“打开剪映 + 找到文件”，最后拖入这一下还要自己来。不想装脚本也行：文件 → 显示录像，再拖进剪映。</p>
+<details><summary>查看脚本代码</summary><button id="copy">复制代码</button><pre id="code">-- OBS 停止录制后：打开剪映，并在文件夹里选中刚录好的视频
+obs = obslua
+
+local jianying = &quot;&quot;
+local is_windows = package.config:sub(1, 1) == &quot;\\&quot;
+
+function script_description()
+    return &quot;停止录制后自动打开剪映，并定位刚录好的视频。录像路径和剪映路径建议使用纯英文。&quot;
+end
+
+function script_properties()
+    local props = obs.obs_properties_create()
+    obs.obs_properties_add_path(props, &quot;jianying&quot;, &quot;剪映程序或快捷方式（Mac 可留空）&quot;,
+        obs.OBS_PATH_FILE, &quot;*.*&quot;, nil)
+    return props
+end
+
+function script_update(settings)
+    jianying = obs.obs_data_get_string(settings, &quot;jianying&quot;)
+end
+
+local function open_after_record(event)
+    if event ~= obs.OBS_FRONTEND_EVENT_RECORDING_STOPPED then return end
+    local file = obs.obs_frontend_get_last_recording()
+    if file == nil or file == &quot;&quot; then return end
+
+    if is_windows then
+        if jianying ~= &quot;&quot; then
+            os.execute(&#x27;start &quot;&quot; &quot;&#x27; .. jianying .. &#x27;&quot;&#x27;)
+        end
+        os.execute(&#x27;explorer /select,&quot;&#x27; .. file:gsub(&quot;/&quot;, &quot;\\&quot;) .. &#x27;&quot;&#x27;)
+    else
+        if jianying ~= &quot;&quot; then
+            os.execute(&#x27;open &quot;&#x27; .. jianying .. &#x27;&quot;&#x27;)
+        else
+            os.execute(&#x27;open -a &quot;VideoFusion-macOS&quot;&#x27;)
+        end
+        os.execute(&#x27;open -R &quot;&#x27; .. file .. &#x27;&quot;&#x27;)
+    end
+end
+
+function script_load(settings)
+    obs.obs_frontend_add_event_callback(open_after_record)
+end
+</pre></details></section>
+<h3>常见问题</h3><div class="box"><details><summary>采集画面是黑的</summary><p>Mac：系统设置 → 隐私与安全性里，给 OBS 开屏幕录制、摄像头、麦克风权限，再重启 OBS。Windows 双显卡笔记本：系统“图形设置”里给 OBS 换一个显卡试试。</p></details><details><summary>声音和口型对不上</summary><p>混音器菜单 → 高级音频属性 → 调麦克风的“同步偏移”。声音比画面早就填正数，每次加减 100 毫秒试。</p></details><details><summary>摄像头想单独剪</summary><p>可以装 Source Record 插件，把摄像头另存一个文件。有用户反馈会闪退，正式录课前先长时间试录。</p></details><details><summary>投屏找不到电脑</summary><p>确认同一个 Wi-Fi，并允许投屏软件通过防火墙。公司或学校网络常会拦截，可改用手机热点。</p></details></div>
+</main><script>
+const c=[...document.querySelectorAll('.done')];c.forEach(x=>x.onchange=()=>{const k=c.filter(e=>e.checked).length;p.value=k;n.textContent=`已完成 ${k} / ${c.length} 步`});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('on',e===b));document.querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('on',e.dataset.p===b.dataset.t))});
+copy.onclick=()=>{const t=code.textContent;const ok=()=>copy.textContent='已复制';const no=()=>{getSelection().selectAllChildren(code);copy.textContent='已选中，请按 Ctrl/Cmd+C'};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,no):no()};
+</script></body></html>
